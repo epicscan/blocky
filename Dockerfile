@@ -5,7 +5,7 @@
 # target platform. The build is CGO-free and the final stage is `scratch`, so
 # nothing ever runs in the target arch at build time - this avoids compiling the
 # Go toolchain under slow QEMU emulation for the arm targets.
-FROM --platform=$BUILDPLATFORM golang:alpine AS build
+FROM --platform=$BUILDPLATFORM golang:1.23-alpine AS build
 RUN apk add --no-cache make coreutils libcap
 
 # Arguments needed for dependency download
